@@ -26,7 +26,9 @@ export function EducationCard({ edu }: { edu: Education }) {
         <h3 className="font-headline-sm text-on-surface">{edu.institution}</h3>
         <span className="shrink-0 font-label-code text-xs text-primary">{formatEducationDates(edu)}</span>
       </div>
-      {subtitle ? <p className="mb-space-sm font-label-code text-sm text-on-surface">{subtitle}</p> : null}
+      {subtitle ? (
+        <p className="mb-space-sm font-label-code text-sm font-medium text-on-surface">{subtitle}</p>
+      ) : null}
       {edu.location ? (
         <p className="mb-space-sm flex items-center gap-1 text-sm text-on-surface-variant">
           <MaterialSymbol name="location_on" className="text-[16px]" />
