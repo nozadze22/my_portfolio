@@ -27,7 +27,7 @@ export function ExperienceCard({ exp, accent }: { exp: Experience; accent: boole
             {formatExperiencePeriod(exp)}
           </span>
         </div>
-        <p className="mb-space-sm font-label-code text-on-surface">
+        <p className="mb-space-sm font-label-code font-medium text-on-surface">
           {exp.company}
           {exp.location ? ` · ${exp.location}` : ""}
         </p>

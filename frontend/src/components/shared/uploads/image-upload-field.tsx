@@ -49,7 +49,8 @@ export function ImageUploadField({
 }: ImageUploadFieldProps) {
   const inputRef = useRef<HTMLInputElement>(null);
 
-  const slotsLeft = Math.max(0, maxFiles - existingUrls.length);
+  const totalCount = existingUrls.length + files.length;
+  const roomLeft = Math.max(0, maxFiles - totalCount);
 
   const localPreviews = useMemo<LocalPreview[]>(
     () =>
@@ -78,7 +79,14 @@ export function ImageUploadField({
   function addFiles(incoming: FileList | null) {
     if (disabled || !incoming?.length) return;
 
+    if (roomLeft <= 0) {
+      reportError(`Maximum ${maxFiles} images allowed`);
+      return;
+    }
+
+    const seen = new Set(files.map(fileId));
     const allowed: File[] = [];
+
     for (const file of incoming) {
       if (!file.type.startsWith("image/")) {
         reportError(`${file.name}: not an image`);
@@ -88,23 +96,30 @@ export function ImageUploadField({
         reportError(`${file.name}: exceeds ${UPLOAD_MAX_BYTES_LABEL}`);
         continue;
       }
+      const id = fileId(file);
+      if (seen.has(id)) continue;
+      seen.add(id);
       allowed.push(file);
+      if (allowed.length >= roomLeft) break;
     }
 
     if (!allowed.length) return;
 
-    const merged = [...files, ...allowed].slice(0, slotsLeft);
-    if (merged.length < files.length + allowed.length) {
-      reportError(`Maximum ${maxFiles} images allowed`);
+    if (allowed.length < incoming.length) {
+      const skipped = incoming.length - allowed.length;
+      if (skipped > 0 && allowed.length === roomLeft) {
+        reportError(`Only ${roomLeft} more image${roomLeft === 1 ? "" : "s"} can be added (max ${maxFiles})`);
+      }
     }
-    onChange(merged);
+
+    onChange([...files, ...allowed]);
   }
 
   function removeLocalAt(index: number) {
     onChange(files.filter((_, i) => i !== index));
   }
 
-  const canAddMore = !disabled && existingUrls.length + files.length < maxFiles;
+  const canAddMore = !disabled && roomLeft > 0;
 
   return (
     <div className={`flex flex-col gap-space-sm ${className}`}>
@@ -160,7 +175,11 @@ export function ImageUploadField({
       />
 
       {existingUrls.length > 0 || localPreviews.length > 0 ? (
-        <ul className="grid grid-cols-2 gap-space-sm sm:grid-cols-3 md:grid-cols-4">
+        <ul
+          className="grid grid-cols-2 gap-space-sm sm:grid-cols-3 md:grid-cols-4"
+          onClick={(e) => e.stopPropagation()}
+          onKeyDown={(e) => e.stopPropagation()}
+        >
           {existingUrls.map((url, index) => (
             <li
               key={url}
@@ -177,7 +196,10 @@ export function ImageUploadField({
                 <button
                   type="button"
                   disabled={disabled}
-                  onClick={() => onRemoveExistingUrl(url, index)}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onRemoveExistingUrl(url, index);
+                  }}
                   className="absolute top-1 right-1 rounded-lg bg-surface-container-lowest/90 p-1 text-on-surface-variant opacity-0 transition-opacity group-hover:opacity-100 hover:text-error disabled:opacity-40"
                   title="Remove"
                 >
@@ -204,7 +226,10 @@ export function ImageUploadField({
               <button
                 type="button"
                 disabled={disabled}
-                onClick={() => removeLocalAt(index)}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  removeLocalAt(index);
+                }}
                 className="absolute top-1 right-1 rounded-lg bg-surface-container-lowest/90 p-1 text-on-surface-variant opacity-0 transition-opacity group-hover:opacity-100 hover:text-error disabled:opacity-40"
                 title="Remove"
               >
