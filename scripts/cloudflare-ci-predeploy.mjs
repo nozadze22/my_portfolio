@@ -8,7 +8,10 @@ import { existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+import { findRepoRoot } from "./find-repo-root.mjs";
+
+const scriptDir = dirname(fileURLToPath(import.meta.url));
+const root = findRepoRoot(scriptDir) ?? join(scriptDir, "..");
 const frontend = join(root, "frontend");
 
 function isCloudflareWorkersBuild() {
