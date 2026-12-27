@@ -46,18 +46,21 @@ npx wrangler r2 bucket create frontend-opennext-cache
 
 Or: **`pnpm run deploy`** (same script).
 
-**Remove** `npx wrangler deploy` from the dashboard — or keep it **only after** this repo’s workaround is on the branch Cloudflare builds (see below).
+**Deploy command must be `npx wrangler deploy`** — not `npx wrangler preview`.  
+Preview is an open-beta ephemeral URL; Workers Builds production deploy needs **`deploy`**.
 
 ### Workaround if you cannot change the deploy command
 
 The repo includes:
 
 - **`wrangler.jsonc`** at the **repository root** (points at `frontend/.open-next/…`)
-- **`postinstall`** → `scripts/cloudflare-ci-predeploy.mjs` (runs on Cloudflare’s builder only, builds OpenNext after root `bun install`)
+- Root **`devDependencies.wrangler`** = local shim (`scripts/cf-wrangler-shim`) so **`npx wrangler deploy`** runs OpenNext build, then the real Worker deploy
+- Optional **`postinstall`** (skipped if Cloudflare uses `ignore-scripts`)
 
-So the default pipeline `bun install` → `npx wrangler deploy` can work **after you push** and Cloudflare clones a branch that contains `frontend/wrangler.jsonc` + OpenNext deps (e.g. **`development`**, or **`main`** after merge).
+**You must push** these files and set Cloudflare **Production branch** to a branch that has them (e.g. **`development`**).  
+In the log you should see `[cloudflare-ci-predeploy] Building OpenNext…` — if you only see wrangler telemetry and the static-files error, Cloudflare is still building an **old commit** or **`main`** without this setup.
 
-Set **Production branch** in Cloudflare to that branch. Optional build variable: `NEXT_PUBLIC_API_URL`.
+Build variable: `NEXT_PUBLIC_API_URL` = `https://giorgi-portfolio-api.fly.dev`.
 
 ## Environment variables (Cloudflare → Build variables)
 
