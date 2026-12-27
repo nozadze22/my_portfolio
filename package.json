@@ -5,6 +5,7 @@
     "dev": "concurrently -k -n backend,frontend -c blue,green \"pnpm --dir backend start:dev\" \"pnpm --dir frontend dev\"",
     "dev:frontend": "pnpm --dir frontend dev",
     "dev:backend": "pnpm --dir backend start:dev",
+    "build:cloudflare": "node scripts/cloudflare-ci-predeploy.mjs --force",
     "deploy": "node scripts/cloudflare-deploy.mjs",
     "deploy:cloudflare": "node scripts/cloudflare-deploy.mjs",
     "postinstall": "node scripts/cloudflare-ci-predeploy.mjs"

@@ -13,6 +13,7 @@ const frontend = join(root, "frontend");
 
 function isCloudflareWorkersBuild() {
   if (process.env.SKIP_CF_AUTOBUILD === "1") return false;
+  if (process.argv.includes("--force")) return true;
   if (process.env.FORCE_CF_AUTOBUILD === "1") return true;
   const cwd = process.cwd();
   if (cwd.includes("buildhome")) return true;

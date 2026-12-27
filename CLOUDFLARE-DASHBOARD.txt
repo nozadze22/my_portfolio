@@ -1,0 +1,16 @@
+Cloudflare Workers Builds — recommended settings:
+
+  Production branch: main   (OK if repo has wrangler.jsonc + OpenNext on main)
+  Root directory: /
+
+  Build command:   pnpm run build:cloudflare
+  Deploy command:  npx wrangler deploy
+
+Alternative (one step — build + deploy together):
+
+  Build command:   (leave empty / None)
+  Deploy command:  pnpm run deploy
+
+Do NOT use: npx wrangler preview
+
+Build variable: NEXT_PUBLIC_API_URL=https://giorgi-portfolio-api.fly.dev
