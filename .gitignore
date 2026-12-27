@@ -1,0 +1,20 @@
+# Dependencies (install locally with pnpm / bun — Cloudflare builds install on the server)
+node_modules/
+
+# Env & secrets
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
+
+# OpenNext / wrangler local output (built on CI)
+frontend/.open-next/
+frontend/.wrangler/
+.wrangler/
+
+# Optional: root lockfiles from local experiments (keep committed pnpm-lock.yaml if you use it)
+# bun.lock

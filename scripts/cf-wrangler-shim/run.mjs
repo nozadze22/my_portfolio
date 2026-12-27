@@ -8,8 +8,13 @@ import { existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { findRepoRoot } from "./find-repo-root.mjs";
+
 const shimDir = dirname(fileURLToPath(import.meta.url));
-const root = join(shimDir, "../..");
+const root =
+  findRepoRoot(shimDir, join(shimDir, "../..")) ??
+  join(shimDir, "../..");
+
 const predeploy = join(root, "scripts/cloudflare-ci-predeploy.mjs");
 const rootConfig = join(root, "wrangler.jsonc");
 const openNextWorker = join(root, "frontend/.open-next/worker.js");
@@ -56,9 +61,12 @@ function run(cmd, cmdArgs, opts = {}) {
 }
 
 if (isDeploy) {
-  if (!existsSync(join(root, "wrangler.jsonc"))) {
+  if (!existsSync(rootConfig)) {
     console.error(
-      "[wrangler-shim] Missing root wrangler.jsonc — push latest code or set deploy to: node scripts/cloudflare-deploy.mjs",
+      `[wrangler-shim] Missing root wrangler.jsonc (looked from ${shimDir}, cwd=${process.cwd()}, root=${root}).`,
+    );
+    console.error(
+      "[wrangler-shim] Push latest main or set Deploy command to: pnpm run deploy",
     );
     process.exit(1);
   }
@@ -75,6 +83,11 @@ const frontendWrangler = join(
 );
 
 const configFlag = ["--config", rootConfig];
+const syncName = join(root, "scripts/sync-wrangler-worker-name.mjs");
+
+if (isDeploy && existsSync(syncName)) {
+  run(process.execPath, [syncName], { cwd: root });
+}
 
 if (isDeploy && existsSync(frontendWrangler)) {
   run(process.execPath, [frontendWrangler, ...wranglerArgs, ...configFlag], {

@@ -8,11 +8,15 @@ import { existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+import { findRepoRoot } from "./find-repo-root.mjs";
+
+const scriptDir = dirname(fileURLToPath(import.meta.url));
+const root = findRepoRoot(scriptDir) ?? join(scriptDir, "..");
 const frontend = join(root, "frontend");
 
 function isCloudflareWorkersBuild() {
   if (process.env.SKIP_CF_AUTOBUILD === "1") return false;
+  if (process.argv.includes("--force")) return true;
   if (process.env.FORCE_CF_AUTOBUILD === "1") return true;
   const cwd = process.cwd();
   if (cwd.includes("buildhome")) return true;
@@ -53,6 +57,11 @@ const install = spawnSync("pnpm", ["install", "--frozen-lockfile"], {
 });
 if (install.status !== 0) {
   run("pnpm", ["install"], frontend);
+}
+
+const syncName = join(root, "scripts/sync-wrangler-worker-name.mjs");
+if (existsSync(syncName)) {
+  run(process.execPath, [syncName], root);
 }
 
 run("pnpm", ["routes:generate"], frontend);
