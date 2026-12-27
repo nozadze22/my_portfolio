@@ -10,7 +10,8 @@
     "postinstall": "node scripts/cloudflare-ci-predeploy.mjs"
   },
   "devDependencies": {
-    "concurrently": "^10.0.7"
+    "concurrently": "^10.0.7",
+    "wrangler": "file:./scripts/cf-wrangler-shim"
   },
   "packageManager": "pnpm@10.33.0"
 }
