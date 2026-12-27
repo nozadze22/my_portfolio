@@ -83,6 +83,11 @@ const frontendWrangler = join(
 );
 
 const configFlag = ["--config", rootConfig];
+const syncName = join(root, "scripts/sync-wrangler-worker-name.mjs");
+
+if (isDeploy && existsSync(syncName)) {
+  run(process.execPath, [syncName], { cwd: root });
+}
 
 if (isDeploy && existsSync(frontendWrangler)) {
   run(process.execPath, [frontendWrangler, ...wranglerArgs, ...configFlag], {

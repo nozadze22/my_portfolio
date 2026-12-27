@@ -59,6 +59,11 @@ if (install.status !== 0) {
   run("pnpm", ["install"], frontend);
 }
 
+const syncName = join(root, "scripts/sync-wrangler-worker-name.mjs");
+if (existsSync(syncName)) {
+  run(process.execPath, [syncName], root);
+}
+
 run("pnpm", ["routes:generate"], frontend);
 run("pnpm", ["exec", "opennextjs-cloudflare", "build"], frontend);
 

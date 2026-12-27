@@ -13,4 +13,8 @@ Alternative (one step — build + deploy together):
 
 Do NOT use: npx wrangler preview
 
-Build variable: NEXT_PUBLIC_API_URL=https://giorgi-portfolio-api.fly.dev
+Build variables:
+  NEXT_PUBLIC_API_URL=https://giorgi-portfolio-api.fly.dev
+  WRANGLER_WORKER_NAME=<exact Worker name from Cloudflare Dashboard → Workers → your app → Settings>
+
+Worker name on Cloudflare (breadcrumb): my-portfolio — must match wrangler.jsonc "name" and WRANGLER_WORKER_NAME if you use the variable.
