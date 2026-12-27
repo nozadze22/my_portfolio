@@ -50,6 +50,10 @@ Workflow-ებისთვის GitHub **ვაწვდის ავტომ
 
 `VERCEL_TOKEN` სჭირდება მხოლოდ თუ deploy-ს **მხოლოდ** Actions-იდან გინდა (არა Git integration).
 
+### ან Frontend (Cloudflare Workers)
+
+იხ. **`CLOUDFLARE.md`** — Root directory **`frontend`**, deploy command **`pnpm run deploy`** (არა root-ზე `npx wrangler deploy`). API იგივე Fly.io-ზე რჩება.
+
 ---
 
 ## 4. ტესტი
