@@ -46,7 +46,18 @@ npx wrangler r2 bucket create frontend-opennext-cache
 
 Or: **`pnpm run deploy`** (same script).
 
-**Remove** `npx wrangler deploy` from the dashboard — it will always fail at monorepo root.
+**Remove** `npx wrangler deploy` from the dashboard — or keep it **only after** this repo’s workaround is on the branch Cloudflare builds (see below).
+
+### Workaround if you cannot change the deploy command
+
+The repo includes:
+
+- **`wrangler.jsonc`** at the **repository root** (points at `frontend/.open-next/…`)
+- **`postinstall`** → `scripts/cloudflare-ci-predeploy.mjs` (runs on Cloudflare’s builder only, builds OpenNext after root `bun install`)
+
+So the default pipeline `bun install` → `npx wrangler deploy` can work **after you push** and Cloudflare clones a branch that contains `frontend/wrangler.jsonc` + OpenNext deps (e.g. **`development`**, or **`main`** after merge).
+
+Set **Production branch** in Cloudflare to that branch. Optional build variable: `NEXT_PUBLIC_API_URL`.
 
 ## Environment variables (Cloudflare → Build variables)
 
