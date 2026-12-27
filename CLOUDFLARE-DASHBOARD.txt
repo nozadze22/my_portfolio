@@ -15,6 +15,8 @@ Do NOT use: npx wrangler preview
 
 Build variables:
   NEXT_PUBLIC_API_URL=https://giorgi-portfolio-api.fly.dev
-  WRANGLER_WORKER_NAME=<exact Worker name from Cloudflare Dashboard → Workers → your app → Settings>
 
-Worker name on Cloudflare (breadcrumb): my-portfolio — must match wrangler.jsonc "name" and WRANGLER_WORKER_NAME if you use the variable.
+Do NOT set WRANGLER_WORKER_NAME unless support asks — Cloudflare injects WRANGLER_CI_OVERRIDE_NAME on build.
+If you set WRANGLER_WORKER_NAME= my-portfolio but the connected Worker has a different id/name, deploy fails with "name must match your Worker".
+
+Remove WRANGLER_WORKER_NAME from dashboard if you see that error, push latest scripts, redeploy.
