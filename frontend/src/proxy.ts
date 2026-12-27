@@ -7,7 +7,7 @@ import { isTanStackDocumentPath } from "@/lib/tanstack-paths";
  * Runs before Next.js renders. Passes the current URL to the app so the
  * TanStack Router shell can align with deep links (refresh on /about, etc.).
  */
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
 
   const requestHeaders = new Headers(request.headers);

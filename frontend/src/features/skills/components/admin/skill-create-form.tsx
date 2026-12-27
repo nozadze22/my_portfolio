@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { MaterialSymbol } from "@/components/ui/material-symbol";
 import { Button } from "@/components/ui/button";
 import { FieldGroup, FieldSeparator } from "@/components/ui/field";
@@ -62,11 +62,12 @@ export function SkillCreateForm({ editing = null, onCancelEdit }: SkillCreateFor
     } else {
       form.reset(skillCreateFormDefaults);
     }
-    setError(null);
   }, [editing, form]);
 
-  const name = form.watch("name");
-  const category = form.watch("category");
+  const name = useWatch({ control: form.control, name: "name" }) ?? "";
+  const category =
+    useWatch({ control: form.control, name: "category" }) ??
+    skillCreateFormDefaults.category;
   const previewSlug = slugifySkillName(name);
   const previewIconUrl = name.trim()
     ? resolveSkillIconUrl(name) ?? editing?.iconUrl

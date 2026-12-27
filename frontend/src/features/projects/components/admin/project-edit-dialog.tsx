@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import {
   Dialog,
   DialogContent,
@@ -77,12 +77,19 @@ export function ProjectEditDialog({
   useEffect(() => {
     if (open && project) {
       form.reset(valuesFromProject(project));
-      setImageFiles([]);
-      setError(null);
     }
   }, [open, project, form]);
 
-  const skillIds = form.watch("skillIds") ?? EMPTY_SKILL_IDS;
+  function handleOpenChange(nextOpen: boolean) {
+    if (nextOpen) {
+      setImageFiles([]);
+      setError(null);
+    }
+    onOpenChange(nextOpen);
+  }
+
+  const skillIds =
+    useWatch({ control: form.control, name: "skillIds" }) ?? EMPTY_SKILL_IDS;
   const { data: skillsList } = useSkills({ limit: 200 });
   const linkedSkills = useMemo(() => {
     const all = (skillsList?.data ?? []) as SkillOption[];
@@ -128,7 +135,7 @@ export function ProjectEditDialog({
           ...(galleryUrls ? { galleryUrls, imageUrl } : {}),
         },
       });
-      onOpenChange(false);
+      handleOpenChange(false);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to update");
     }
@@ -137,7 +144,7 @@ export function ProjectEditDialog({
   const pending = form.formState.isSubmitting || updateProject.isPending;
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent
         showCloseButton
         className={cn(

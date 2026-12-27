@@ -5,7 +5,6 @@ import {
 import {
   experienceListResponseSchema,
   experienceSchema,
-  type Experience,
 } from "../schema/experience.schema";
 
 export type ExperienceListQuery = {

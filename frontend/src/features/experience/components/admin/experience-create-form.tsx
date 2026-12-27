@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { MaterialSymbol } from "@/components/ui/material-symbol";
 import { Button } from "@/components/ui/button";
 import { FieldGroup, FieldSeparator } from "@/components/ui/field";
@@ -56,11 +56,12 @@ export function ExperienceCreateForm({ editing = null, onCancelEdit }: Experienc
     } else {
       form.reset(experienceCreateFormDefaults);
     }
-    setError(null);
   }, [editing, form]);
 
-  const isCurrent = form.watch("current");
-  const projectIds = form.watch("projectIds");
+  const isCurrent = useWatch({ control: form.control, name: "current" });
+  const projectIds =
+    useWatch({ control: form.control, name: "projectIds" }) ??
+    experienceCreateFormDefaults.projectIds;
   useCurrentClearsEndDate(form, isCurrent);
 
   const { data: projectsList } = useGetProjects({ page: 1, limit: 50 });
