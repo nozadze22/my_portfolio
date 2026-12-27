@@ -4,7 +4,8 @@
   "scripts": {
     "dev": "concurrently -k -n backend,frontend -c blue,green \"pnpm --dir backend start:dev\" \"pnpm --dir frontend dev\"",
     "dev:frontend": "pnpm --dir frontend dev",
-    "dev:backend": "pnpm --dir backend start:dev"
+    "dev:backend": "pnpm --dir backend start:dev",
+    "deploy:cloudflare": "pnpm --dir frontend deploy"
   },
   "devDependencies": {
     "concurrently": "^10.0.7"
