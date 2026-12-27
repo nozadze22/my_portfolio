@@ -20,7 +20,7 @@ export function EducationAdminCard({
   isEditing?: boolean;
 }) {
   const period = formatEducationDates(edu) || "—";
-
+//ssdsdasd
   return (
     <article
       className={cn(
