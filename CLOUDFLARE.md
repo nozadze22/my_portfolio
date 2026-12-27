@@ -46,7 +46,8 @@ npx wrangler r2 bucket create frontend-opennext-cache
 
 Or: **`pnpm run deploy`** (same script).
 
-**Remove** `npx wrangler deploy` from the dashboard — or keep it **only after** this repo’s workaround is on the branch Cloudflare builds (see below).
+**Deploy command must be `npx wrangler deploy`** — not `npx wrangler preview`.  
+Preview is an open-beta ephemeral URL; Workers Builds production deploy needs **`deploy`**.
 
 ### Workaround if you cannot change the deploy command
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Replaces root `wrangler` so Cloudflare's default `npx wrangler deploy`
+ * Replaces root `wrangler` so Cloudflare's `npx wrangler deploy` (or preview on CI)
  * builds OpenNext in frontend/ then deploys via root wrangler.jsonc.
  */
 import { spawnSync } from "node:child_process";
@@ -12,13 +12,36 @@ const shimDir = dirname(fileURLToPath(import.meta.url));
 const root = join(shimDir, "../..");
 const predeploy = join(root, "scripts/cloudflare-ci-predeploy.mjs");
 const rootConfig = join(root, "wrangler.jsonc");
+const openNextWorker = join(root, "frontend/.open-next/worker.js");
 
-const args = process.argv.slice(2);
+function isCi() {
+  const cwd = process.cwd();
+  return (
+    cwd.includes("buildhome") ||
+    process.env.CF_BUILD_ID != null ||
+    process.env.FORCE_CF_AUTOBUILD === "1"
+  );
+}
+
+const rawArgs = process.argv.slice(2);
+let wranglerArgs = rawArgs;
+const startedAsPreview = rawArgs[0] === "preview";
+
+if (startedAsPreview && isCi()) {
+  console.log(
+    "[wrangler-shim] Workers Builds should use production deploy — running `wrangler deploy` instead of `preview`.",
+  );
+  console.log(
+    "[wrangler-shim] In the dashboard, set Deploy command to: npx wrangler deploy",
+  );
+  wranglerArgs = ["deploy", ...wranglerArgs.slice(1)];
+}
+
 const isDeploy =
-  args[0] === "deploy" ||
-  args[0] === "publish" ||
-  args.includes("deploy") ||
-  args.includes("publish");
+  wranglerArgs[0] === "deploy" ||
+  wranglerArgs[0] === "publish" ||
+  wranglerArgs.includes("deploy") ||
+  wranglerArgs.includes("publish");
 
 function run(cmd, cmdArgs, opts = {}) {
   const result = spawnSync(cmd, cmdArgs, {
@@ -39,9 +62,11 @@ if (isDeploy) {
     );
     process.exit(1);
   }
-  run(process.execPath, [predeploy], {
-    env: { ...process.env, FORCE_CF_AUTOBUILD: "1" },
-  });
+  if (!existsSync(openNextWorker)) {
+    run(process.execPath, [predeploy], {
+      env: { ...process.env, FORCE_CF_AUTOBUILD: "1" },
+    });
+  }
 }
 
 const frontendWrangler = join(
@@ -49,24 +74,22 @@ const frontendWrangler = join(
   "frontend/node_modules/wrangler/bin/wrangler.js",
 );
 
+const configFlag = ["--config", rootConfig];
+
 if (isDeploy && existsSync(frontendWrangler)) {
-  run(process.execPath, [frontendWrangler, ...args, "--config", rootConfig], {
+  run(process.execPath, [frontendWrangler, ...wranglerArgs, ...configFlag], {
     cwd: root,
   });
 } else if (isDeploy) {
   run(
     "pnpm",
-    [
-      "--dir",
-      "frontend",
-      "exec",
-      "wrangler",
-      ...args,
-      "--config",
-      rootConfig,
-    ],
+    ["--dir", "frontend", "exec", "wrangler", ...wranglerArgs, ...configFlag],
     { cwd: root },
   );
+} else if (startedAsPreview) {
+  run("npx", ["-y", "wrangler@4.177.0", ...wranglerArgs, ...configFlag], {
+    cwd: root,
+  });
 } else {
-  run("npx", ["-y", "wrangler@4.177.0", ...args], { cwd: root });
+  run("npx", ["-y", "wrangler@4.177.0", ...wranglerArgs], { cwd: root });
 }
