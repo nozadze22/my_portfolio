@@ -7,8 +7,7 @@
     "dev:backend": "pnpm --dir backend start:dev",
     "build:cloudflare": "node scripts/cloudflare-ci-predeploy.mjs --force",
     "deploy": "node scripts/cloudflare-deploy.mjs",
-    "deploy:cloudflare": "node scripts/cloudflare-deploy.mjs",
-    "postinstall": "node scripts/cloudflare-ci-predeploy.mjs"
+    "deploy:cloudflare": "node scripts/cloudflare-deploy.mjs"
   },
   "devDependencies": {
     "concurrently": "^10.0.7",

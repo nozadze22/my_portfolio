@@ -3,8 +3,10 @@ Cloudflare Workers Builds — recommended settings:
   Production branch: main   (OK if repo has wrangler.jsonc + OpenNext on main)
   Root directory: /
 
-  Build command:   pnpm run build:cloudflare
+  Build command:   pnpm run build:cloudflare   (required — do NOT rely on postinstall)
   Deploy command:  npx wrangler deploy
+
+  Root package.json must NOT run OpenNext on postinstall (install stays ~2s).
 
 Alternative (one step — build + deploy together):
 
