@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import {
   Form,
   FormControlInput,
@@ -30,6 +30,8 @@ import type { SkillOption } from "@/features/skills/schema/skill.schema";
 import { ProjectLinkedSkills } from "./project-linked-skills";
 import { ProjectSkillPickerDialog } from "./project-skill-picker-dialog";
 
+const EMPTY_SKILL_IDS: string[] = [];
+
 export function ProjectCreateForm() {
   const createProject = useCreateProject();
   const [imageFiles, setImageFiles] = useState<File[]>([]);
@@ -42,7 +44,8 @@ export function ProjectCreateForm() {
     mode: "onTouched",
   });
 
-  const skillIds = form.watch("skillIds");
+  const skillIds =
+    useWatch({ control: form.control, name: "skillIds" }) ?? EMPTY_SKILL_IDS;
   const { data: skillsList } = useSkills({ limit: 200 });
   const linkedSkills = useMemo(() => {
     const all = (skillsList?.data ?? []) as SkillOption[];

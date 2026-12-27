@@ -3,7 +3,6 @@ import {
   educationListResponseSchema,
   educationSchema,
   type CreateEducationInput,
-  type Education,
   type UpdateEducationInput,
 } from "../schema/education.schema";
 

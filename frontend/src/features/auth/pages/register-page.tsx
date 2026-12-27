@@ -7,7 +7,7 @@
 import { useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { Form } from "@/components/ui/form";
 import { AuthCard, AuthConsoleShell } from "@/features/auth/components/auth-console-shell";
 import {
@@ -25,6 +25,7 @@ import { pathAfterLogin } from "@/features/admin/lib/auth-redirect";
 import { useRegister } from "@/features/auth/hooks/auth";
 import {
   type RegisterFormInput,
+  type RegisterInput,
   registerDefaultValues,
   registerFormSchema,
 } from "@/features/auth/schema/auth.schema";
@@ -40,12 +41,16 @@ export function RegisterPage() {
     mode: "onTouched",
   });
 
-  const password = form.watch("password") ?? "";
+  const password = useWatch({ control: form.control, name: "password" }) ?? "";
 
   async function onSubmit(values: RegisterFormInput) {
     setError(null);
     try {
-      const { confirmPassword: _c, terms: _t, ...payload } = values;
+      const payload: RegisterInput = {
+        email: values.email,
+        password: values.password,
+        fullName: values.fullName,
+      };
       const res = await register.mutateAsync(payload);
       await navigate({ to: pathAfterLogin(res.user) });
     } catch (err) {

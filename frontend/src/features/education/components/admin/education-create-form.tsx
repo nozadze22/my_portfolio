@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { MaterialSymbol } from "@/components/ui/material-symbol";
 import { Button } from "@/components/ui/button";
 import { FieldGroup, FieldSeparator } from "@/components/ui/field";
@@ -51,11 +51,11 @@ export function EducationCreateForm({ editing = null, onCancelEdit }: EducationC
     } else {
       form.reset(educationCreateFormDefaults);
     }
-    setError(null);
   }, [editing, form]);
 
-  const isCurrent = form.watch("current");
-  const skillIds = form.watch("skillIds") ?? EMPTY_SKILL_IDS;
+  const isCurrent = useWatch({ control: form.control, name: "current" });
+  const skillIds =
+    useWatch({ control: form.control, name: "skillIds" }) ?? EMPTY_SKILL_IDS;
   useCurrentClearsEndDate(form, isCurrent);
 
   const { data: skillsList } = useSkills({ limit: 200 });
