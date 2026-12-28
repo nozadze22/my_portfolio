@@ -90,7 +90,7 @@ export function AdminProjectsPage() {
             <p className="text-sm font-medium text-destructive">Could not load projects.</p>
             <p className="text-xs text-on-surface-variant">
               {error instanceof Error ? error.message : "Request failed"} — check{" "}
-              <code className="rounded bg-surface-container-low px-1">NEXT_PUBLIC_API_URL</code> on Vercel and{" "}
+              <code className="rounded bg-surface-container-low px-1">NEXT_PUBLIC_API_URL</code> in Cloudflare build variables and{" "}
               <code className="rounded bg-surface-container-low px-1">CORS_ORIGIN</code> on Fly (your site URL, no
               trailing slash).
             </p>

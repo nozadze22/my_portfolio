@@ -74,19 +74,21 @@ export function ProjectEditDialog({
     mode: "onTouched",
   });
 
+  const openProject = open ? project : null;
+  const [prevOpenProject, setPrevOpenProject] = useState(openProject);
+  if (prevOpenProject !== openProject) {
+    setPrevOpenProject(openProject);
+    if (openProject) {
+      setImageFiles([]);
+      setError(null);
+    }
+  }
+
   useEffect(() => {
     if (open && project) {
       form.reset(valuesFromProject(project));
     }
   }, [open, project, form]);
-
-  function handleOpenChange(nextOpen: boolean) {
-    if (nextOpen) {
-      setImageFiles([]);
-      setError(null);
-    }
-    onOpenChange(nextOpen);
-  }
 
   const skillIds =
     useWatch({ control: form.control, name: "skillIds" }) ?? EMPTY_SKILL_IDS;
@@ -135,7 +137,7 @@ export function ProjectEditDialog({
           ...(galleryUrls ? { galleryUrls, imageUrl } : {}),
         },
       });
-      handleOpenChange(false);
+      onOpenChange(false);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to update");
     }
@@ -144,7 +146,7 @@ export function ProjectEditDialog({
   const pending = form.formState.isSubmitting || updateProject.isPending;
 
   return (
-    <Dialog open={open} onOpenChange={handleOpenChange}>
+    <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
         showCloseButton
         className={cn(

@@ -5,14 +5,12 @@
     "dev": "concurrently -k -n backend,frontend -c blue,green \"pnpm --dir backend start:dev\" \"pnpm --dir frontend dev\"",
     "dev:frontend": "pnpm --dir frontend dev",
     "dev:backend": "pnpm --dir backend start:dev",
-    "build:cloudflare": "node scripts/cloudflare-ci-predeploy.mjs --force",
-    "deploy": "node scripts/cloudflare-deploy.mjs",
-    "deploy:cloudflare": "node scripts/cloudflare-deploy.mjs",
-    "postinstall": "node scripts/cloudflare-ci-predeploy.mjs"
+    "build:cloudflare": "node scripts/cloudflare-build.mjs",
+    "deploy": "node scripts/cloudflare-build.mjs && wrangler deploy"
   },
   "devDependencies": {
     "concurrently": "^10.0.7",
-    "wrangler": "file:./scripts/cf-wrangler-shim"
+    "wrangler": "^4.177.0"
   },
   "packageManager": "pnpm@10.33.0"
 }
