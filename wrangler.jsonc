@@ -1,36 +1,11 @@
 {
+	"$schema": "node_modules/wrangler/config-schema.json",
 	"name": "my-portfolio",
-	"main": "frontend/.open-next/worker.js",
 	"compatibility_date": "2026-12-23",
-	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
 	"assets": {
-		"directory": "frontend/.open-next/assets",
-		"binding": "ASSETS"
+		"directory": "frontend/out",
+		// Every path serves index.html; TanStack Router handles the routing.
+		"not_found_handling": "single-page-application"
 	},
-	"services": [
-		{
-			"binding": "WORKER_SELF_REFERENCE",
-			"service": "my-portfolio"
-		}
-	],
-	"r2_buckets": [
-		{
-			"binding": "NEXT_INC_CACHE_R2_BUCKET",
-			"bucket_name": "frontend-opennext-cache"
-		}
-	],
-	"images": {
-		"binding": "IMAGES"
-	},
-	"previews": {
-		"r2_buckets": [
-			{
-				"binding": "NEXT_INC_CACHE_R2_BUCKET",
-				"bucket_name": "frontend-opennext-cache"
-			}
-		],
-		"images": {
-			"binding": "IMAGES"
-		}
-	}
+	"previews": {}
 }

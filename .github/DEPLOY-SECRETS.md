@@ -52,7 +52,7 @@ Workflow-ებისთვის GitHub **ვაწვდის ავტომ
 
 ### ან Frontend (Cloudflare Workers)
 
-იხ. **`CLOUDFLARE.md`** — Root directory **`frontend`**, deploy command **`pnpm run deploy`** (არა root-ზე `npx wrangler deploy`). API იგივე Fly.io-ზე რჩება.
+იხ. **`CLOUDFLARE.md`** — Build command **`pnpm run build:cloudflare`**, deploy command **`npx wrangler deploy`**. API იგივე Fly.io-ზე რჩება.
 
 ---
 

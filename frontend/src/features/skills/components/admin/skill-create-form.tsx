@@ -56,6 +56,12 @@ export function SkillCreateForm({ editing = null, onCancelEdit }: SkillCreateFor
     mode: "onTouched",
   });
 
+  const [prevEditing, setPrevEditing] = useState(editing);
+  if (prevEditing !== editing) {
+    setPrevEditing(editing);
+    setError(null);
+  }
+
   useEffect(() => {
     if (editing) {
       form.reset(skillToFormValues(editing));

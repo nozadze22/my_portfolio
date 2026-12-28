@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
-import { type ReactNode, Suspense } from "react";
+import type { ReactNode } from "react";
 
-import { TanStackPathHint } from "@/app/components/tanstack-path-hint";
 import { TanStackRouterApp } from "@/providers/tanstack-router-app";
 
 import "./globals.css";
@@ -36,11 +35,17 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       lang="en"
       className={`${inter.variable} ${plusJakarta.variable} ${jetbrains.variable} scroll-smooth antialiased`}
     >
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        {/* eslint-disable-next-line @next/next/no-page-custom-font -- root layout applies to every page */}
+        <link
+          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap"
+          rel="stylesheet"
+        />
+      </head>
       <body className="flex min-h-full flex-col overscroll-none">
         <TanStackRouterApp />
-        <Suspense fallback={null}>
-          <TanStackPathHint />
-        </Suspense>
         {children}
       </body>
     </html>

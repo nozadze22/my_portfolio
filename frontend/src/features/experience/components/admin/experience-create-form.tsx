@@ -50,6 +50,12 @@ export function ExperienceCreateForm({ editing = null, onCancelEdit }: Experienc
     mode: "onTouched",
   });
 
+  const [prevEditing, setPrevEditing] = useState(editing);
+  if (prevEditing !== editing) {
+    setPrevEditing(editing);
+    setError(null);
+  }
+
   useEffect(() => {
     if (editing) {
       form.reset(experienceToFormValues(editing));
