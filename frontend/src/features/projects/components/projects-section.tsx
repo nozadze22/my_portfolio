@@ -1,20 +1,22 @@
 "use client";
 
+import { useDeferredSection } from "@/features/portfolio/hooks/use-deferred-section";
 import { EmptyHint } from "@/features/portfolio/components/empty-hint";
 import { SectionHeader, SectionShell } from "@/components/layout";
 import { useGetProjects } from "../hooks/projects";
 import { ProjectCard } from "./project-card";
 
 export function ProjectsSection() {
-  const { data, isLoading, isError } = useGetProjects({
-    limit: 12,
-    featured: undefined,
-  });
+  const { ref, active } = useDeferredSection<HTMLElement>("projects");
+  const { data, isPending: isLoading, isError } = useGetProjects(
+    { limit: 12, featured: undefined },
+    { enabled: active },
+  );
 
   const projects = data?.data ?? [];
 
   return (
-    <SectionShell id="projects" className="bg-surface-container-low">
+    <SectionShell id="projects" ref={ref} className={`bg-surface-container-low ${isLoading ? "min-h-[40rem]" : ""}`}>
       <SectionHeader
         badge="Case studies"
         title="Projects & products"

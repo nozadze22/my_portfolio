@@ -64,7 +64,7 @@ export function EducationCreateForm({ editing = null, onCancelEdit }: EducationC
     useWatch({ control: form.control, name: "skillIds" }) ?? EMPTY_SKILL_IDS;
   useCurrentClearsEndDate(form, isCurrent);
 
-  const { data: skillsList } = useSkills({ limit: 200 });
+  const { data: skillsList } = useSkills({ limit: 200 }, { enabled: skillIds.length > 0 });
   const linkedSkills = useMemo(() => {
     const all = skillsList?.data ?? EMPTY_SKILLS;
     return skillIds

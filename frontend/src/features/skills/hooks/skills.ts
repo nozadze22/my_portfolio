@@ -16,18 +16,21 @@ import { toast } from "sonner";
 export const SKILLS_ADMIN_PAGE_SIZE = 10;
 
 /** For multi-select: grouped catalog by category */
-export function useSkillOptions() {
+export function useSkillOptions({ enabled = true }: { enabled?: boolean } = {}) {
   return useQuery({
     queryKey: ["skills", "options"],
     queryFn: getSkillOptions,
     staleTime: 60_000,
+    enabled,
   });
 }
 
-export function useSkills(query: SkillListQuery = {}) {
+export function useSkills(query: SkillListQuery = {}, { enabled = true }: { enabled?: boolean } = {}) {
   return useQuery({
     queryKey: ["skills", query],
     queryFn: () => getSkills(query),
+    staleTime: 60_000,
+    enabled,
   });
 }
 

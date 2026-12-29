@@ -19,10 +19,15 @@ export function useExperienceEmploymentTypes() {
   });
 }
 
-export function useExperiences(query: ExperienceListQuery = {}) {
+export function useExperiences(
+  query: ExperienceListQuery = {},
+  { enabled = true }: { enabled?: boolean } = {},
+) {
   return useQuery({
     queryKey: ["experience", query],
     queryFn: () => getExperiences(query),
+    staleTime: 60_000,
+    enabled,
   });
 }
 

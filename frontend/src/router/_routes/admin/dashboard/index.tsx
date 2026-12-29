@@ -1,7 +1,7 @@
 "use client";
 
-import { createFileRoute } from "@tanstack/react-router";
-import { DashboardOverviewPage } from "@/features/admin/pages/dashboard-overview-page";
+import { createFileRoute, lazyRouteComponent } from "@tanstack/react-router";
+const DashboardOverviewPage = lazyRouteComponent(() => import("@/features/admin/pages/dashboard-overview-page"), "DashboardOverviewPage");
 
 export const Route = createFileRoute("/admin/dashboard/")({
   component: DashboardOverviewPage,

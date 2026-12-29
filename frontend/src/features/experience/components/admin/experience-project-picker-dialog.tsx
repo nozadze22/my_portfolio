@@ -193,7 +193,7 @@ function ExperienceProjectPickerBody({
                     <div className="relative aspect-[16/10] w-full bg-surface-container-high">
                       {thumb ? (
                         // eslint-disable-next-line @next/next/no-img-element
-                        <img
+                        <img loading="lazy" decoding="async"
                           src={thumb}
                           alt=""
                           className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
@@ -271,7 +271,7 @@ export function ExperienceProjectPickerDialog({
   selectedIds,
   onConfirm,
 }: ExperienceProjectPickerDialogProps) {
-  const { data, isLoading, isError } = useGetProjects({ page: 1, limit: 50 });
+  const { data, isLoading, isError } = useGetProjects({ page: 1, limit: 50 }, { enabled: open });
   const projects = useMemo(() => data?.data ?? [], [data?.data]);
 
   const sessionKey = open ? selectedIds.join("\0") : "closed";

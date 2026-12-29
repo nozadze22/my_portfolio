@@ -11,7 +11,7 @@ export function ProjectCard({ project }: { project: Project }) {
       <div className="relative h-56 w-full overflow-hidden bg-surface-container">
         {project.imageUrl ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img
+          <img loading="lazy" decoding="async"
             src={project.imageUrl}
             alt=""
             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"

@@ -27,7 +27,7 @@ export function ProjectAdminRow({
         <div className="flex h-16 w-20 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-surface-container shadow-sm">
           {project.imageUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={project.imageUrl} alt="" className="h-full w-full object-cover" />
+            <img loading="lazy" decoding="async" src={project.imageUrl} alt="" className="h-full w-full object-cover" />
           ) : (
             <MaterialSymbol name="image" className="text-outline" />
           )}

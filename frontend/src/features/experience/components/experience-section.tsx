@@ -1,5 +1,6 @@
 "use client";
 
+import { useDeferredSection } from "@/features/portfolio/hooks/use-deferred-section";
 import { EmptyHint } from "@/features/portfolio/components/empty-hint";
 import { SectionHeader } from "@/features/portfolio/components/section-header";
 import { SectionShell } from "@/features/portfolio/components/section-shell";
@@ -7,11 +8,17 @@ import { useExperiences } from "../hooks/experience";
 import { ExperienceCard } from "./experience-card";
 
 export function ExperienceSection() {
-  const { data, isLoading, isError } = useExperiences({ limit: 20 });
+  const { ref, active } = useDeferredSection<HTMLElement>("experience");
+  const { data, isPending: isLoading, isError } = useExperiences({ limit: 20 }, { enabled: active });
   const items = data?.data ?? [];
 
   return (
-    <SectionShell id="experience" className="bg-surface-container-lowest" containerClassName="max-w-5xl">
+    <SectionShell
+      id="experience"
+      ref={ref}
+      className={`bg-surface-container-lowest ${isLoading ? "min-h-[32rem]" : ""}`}
+      containerClassName="max-w-5xl"
+    >
       <SectionHeader
         badge="Journey"
         title="Professional experience"

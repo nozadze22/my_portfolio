@@ -251,7 +251,7 @@ export function ProjectSkillPickerDialog({
   title = "Add skills to project",
   description = "Choose technologies from your catalog. Selected skills appear on the form and link when you save the project.",
 }: ProjectSkillPickerDialogProps) {
-  const { data, isLoading, isError } = useSkills({ limit: 200, published: true });
+  const { data, isLoading, isError } = useSkills({ limit: 200, published: true }, { enabled: open });
   const catalog = useMemo(() => (data?.data ?? []) as SkillOption[], [data?.data]);
 
   const sessionKey = open ? selectedIds.join("\0") : "closed";

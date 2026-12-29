@@ -1,5 +1,6 @@
 "use client";
 
+import { useDeferredSection } from "@/features/portfolio/hooks/use-deferred-section";
 import { EmptyHint } from "@/features/portfolio/components/empty-hint";
 import { SectionHeader } from "@/features/portfolio/components/section-header";
 import { SectionShell } from "@/features/portfolio/components/section-shell";
@@ -9,11 +10,12 @@ import { useSkillOptions } from "../hooks/skills";
 import { SkillCategoryCard } from "./skill-category-card";
 
 export function SkillsSection() {
-  const { data, isLoading, isError } = useSkillOptions();
+  const { ref, active } = useDeferredSection<HTMLElement>("skills");
+  const { data, isPending: isLoading, isError } = useSkillOptions({ enabled: active });
   const byCategory = data?.byCategory ? mergeOptionsByCategory(data.byCategory) : undefined;
 
   return (
-    <SectionShell id="skills" className="bg-surface-container-lowest">
+    <SectionShell id="skills" ref={ref} className={`bg-surface-container-lowest ${isLoading ? "min-h-[32rem]" : ""}`}>
       <SectionHeader
         badge="Toolkit"
         title="Technical skills"

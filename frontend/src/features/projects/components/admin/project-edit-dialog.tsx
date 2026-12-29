@@ -92,7 +92,7 @@ export function ProjectEditDialog({
 
   const skillIds =
     useWatch({ control: form.control, name: "skillIds" }) ?? EMPTY_SKILL_IDS;
-  const { data: skillsList } = useSkills({ limit: 200 });
+  const { data: skillsList } = useSkills({ limit: 200 }, { enabled: open && skillIds.length > 0 });
   const linkedSkills = useMemo(() => {
     const all = (skillsList?.data ?? []) as SkillOption[];
     return skillIds
@@ -180,7 +180,7 @@ export function ProjectEditDialog({
               {project.imageUrl ? (
                 <div className="flex min-w-0 items-center gap-3 rounded-xl border border-surface-variant/60 bg-surface/90 p-2 pr-4 shadow-sm backdrop-blur-sm">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={project.imageUrl}
                     alt=""
                     className="h-12 w-20 shrink-0 rounded-lg border border-surface-variant/40 object-cover"

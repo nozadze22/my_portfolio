@@ -27,7 +27,7 @@ export function ExperienceLinkedProjects({
             <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-surface-container-high">
               {thumb ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={thumb} alt="" className="h-full w-full object-cover" />
+                <img loading="lazy" decoding="async" src={thumb} alt="" className="h-full w-full object-cover" />
               ) : (
                 <MaterialSymbol name="image" className="text-[22px] text-outline" />
               )}

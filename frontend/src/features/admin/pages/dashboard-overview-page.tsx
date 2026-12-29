@@ -13,14 +13,15 @@ import { useGetContactList } from "@/features/contact/hooks/conatct";
 
 export function DashboardOverviewPage() {
   const { data: user } = useAuthMe();
-  const projects = useGetProjects({ limit: 100, page: 1 });
-  const education = useEducationList({ limit: 100 });
-  const experience = useExperiences({ limit: 100 });
-  const skills = useSkills({ limit: 100 });
+  // Only totals are shown here, so fetch the smallest page.
+  const projects = useGetProjects({ limit: 1, page: 1 });
+  const featuredProjects = useGetProjects({ limit: 1, page: 1, featured: true });
+  const education = useEducationList({ limit: 1 });
+  const experience = useExperiences({ limit: 1 });
+  const skills = useSkills({ limit: 1 });
   const inbox = useGetContactList({ page: 1, limit: 1 });
 
-  const projectList = projects.data?.data ?? [];
-  const featured = projectList.filter((p) => p.featured).length;
+  const featured = featuredProjects.data?.meta.total ?? 0;
   const eduTotal = education.data?.meta.total ?? 0;
   const expTotal = experience.data?.meta.total ?? 0;
   const skillTotal = skills.data?.meta.total ?? 0;
@@ -44,7 +45,7 @@ export function DashboardOverviewPage() {
       <div className="grid grid-cols-1 gap-space-md sm:grid-cols-2 xl:grid-cols-6">
         <AdminMetricCard
           label="Total projects"
-          value={String(projects.data?.meta.total ?? projectList.length)}
+          value={String(projects.data?.meta.total ?? 0)}
           hint={`${featured} featured`}
           icon="terminal"
         />

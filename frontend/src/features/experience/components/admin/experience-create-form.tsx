@@ -70,7 +70,7 @@ export function ExperienceCreateForm({ editing = null, onCancelEdit }: Experienc
     experienceCreateFormDefaults.projectIds;
   useCurrentClearsEndDate(form, isCurrent);
 
-  const { data: projectsList } = useGetProjects({ page: 1, limit: 50 });
+  const { data: projectsList } = useGetProjects({ page: 1, limit: 50 }, { enabled: projectIds.length > 0 });
   const linkedProjects = useMemo(() => {
     const all = projectsList?.data ?? [];
     return projectIds
