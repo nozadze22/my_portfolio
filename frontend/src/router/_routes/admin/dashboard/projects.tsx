@@ -1,8 +1,8 @@
 "use client";
 
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, lazyRouteComponent } from "@tanstack/react-router";
 import { RouteErrorFallback } from "@/components/layout/route-error-fallback";
-import { AdminProjectsPage } from "@/features/admin/pages/admin-projects-page";
+const AdminProjectsPage = lazyRouteComponent(() => import("@/features/admin/pages/admin-projects-page"), "AdminProjectsPage");
 
 export const Route = createFileRoute("/admin/dashboard/projects")({
   component: AdminProjectsPage,

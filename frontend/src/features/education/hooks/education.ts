@@ -12,10 +12,15 @@ import type {
 } from "../schema/education.schema";
 import { toast } from "sonner";
 
-export function useEducationList(query: EducationListQuery = {}) {
+export function useEducationList(
+  query: EducationListQuery = {},
+  { enabled = true }: { enabled?: boolean } = {},
+) {
   return useQuery({
     queryKey: ["education", query],
     queryFn: () => getEducationList(query),
+    staleTime: 60_000,
+    enabled,
   });
 }
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { useDeferredSection } from "@/features/portfolio/hooks/use-deferred-section";
 import { EmptyHint } from "@/features/portfolio/components/empty-hint";
 import { SectionHeader } from "@/features/portfolio/components/section-header";
 import { SectionShell } from "@/features/portfolio/components/section-shell";
@@ -7,11 +8,12 @@ import { useEducationList } from "../hooks/education";
 import { EducationCard } from "./education-card";
 
 export function EducationSection() {
-  const { data, isLoading, isError } = useEducationList({ limit: 20 });
+  const { ref, active } = useDeferredSection<HTMLElement>("education");
+  const { data, isPending: isLoading, isError } = useEducationList({ limit: 20 }, { enabled: active });
   const items = data?.data ?? [];
 
   return (
-    <SectionShell id="education" className="bg-surface-container-low">
+    <SectionShell id="education" ref={ref} className={`bg-surface-container-low ${isLoading ? "min-h-[32rem]" : ""}`}>
       <SectionHeader
         badge="Education"
         title="Studies & training"

@@ -1,5 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { LoginPage } from "@/features/auth/pages/login-page";
+import { createFileRoute, lazyRouteComponent } from "@tanstack/react-router";
+const LoginPage = lazyRouteComponent(() => import("@/features/auth/pages/login-page"), "LoginPage");
 
 export const Route = createFileRoute("/login")({
   validateSearch: (search: Record<string, unknown>) => ({

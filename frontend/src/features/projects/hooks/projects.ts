@@ -13,7 +13,10 @@ import type {
 import type { ProjectListQuery } from "../schema/pagination.schema";
 import { toast } from "sonner";
 
-export function useGetProjects(query: ProjectListQuery = {}) {
+export function useGetProjects(
+  query: ProjectListQuery = {},
+  { enabled = true }: { enabled?: boolean } = {},
+) {
   const {
     page = 1,
     limit = 10,
@@ -27,6 +30,8 @@ export function useGetProjects(query: ProjectListQuery = {}) {
   return useQuery({
     queryKey: ["projects", page, limit, featured, search, sortOrder, skillId, skillSlug],
     queryFn: () => getProjects(query),
+    staleTime: 60_000,
+    enabled,
   });
 }
 
